@@ -97,6 +97,13 @@ export class Droplet extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly dropletUrn: pulumi.Output<string>;
     /**
+     * The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     */
+    declare public readonly gpuNetworkUuid: pulumi.Output<string | undefined>;
+    /**
      * The partition mode for a GPU Droplet. Omit to
      * create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
      * `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -241,6 +248,7 @@ export class Droplet extends pulumi.CustomResource {
             resourceInputs["disk"] = state?.disk;
             resourceInputs["dropletAgent"] = state?.dropletAgent;
             resourceInputs["dropletUrn"] = state?.dropletUrn;
+            resourceInputs["gpuNetworkUuid"] = state?.gpuNetworkUuid;
             resourceInputs["gpuPartitionMode"] = state?.gpuPartitionMode;
             resourceInputs["gracefulShutdown"] = state?.gracefulShutdown;
             resourceInputs["image"] = state?.image;
@@ -277,6 +285,7 @@ export class Droplet extends pulumi.CustomResource {
             resourceInputs["backupPolicy"] = args?.backupPolicy;
             resourceInputs["backups"] = args?.backups;
             resourceInputs["dropletAgent"] = args?.dropletAgent;
+            resourceInputs["gpuNetworkUuid"] = args?.gpuNetworkUuid;
             resourceInputs["gpuPartitionMode"] = args?.gpuPartitionMode;
             resourceInputs["gracefulShutdown"] = args?.gracefulShutdown;
             resourceInputs["image"] = args?.image;
@@ -342,6 +351,13 @@ export interface DropletState {
      * The uniform resource name of the Droplet
      */
     dropletUrn?: pulumi.Input<string | undefined>;
+    /**
+     * The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     */
+    gpuNetworkUuid?: pulumi.Input<string | undefined>;
     /**
      * The partition mode for a GPU Droplet. Omit to
      * create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
@@ -491,6 +507,13 @@ export interface DropletArgs {
      * set it to `true`.
      */
     dropletAgent?: pulumi.Input<boolean | undefined>;
+    /**
+     * The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     */
+    gpuNetworkUuid?: pulumi.Input<string | undefined>;
     /**
      * The partition mode for a GPU Droplet. Omit to
      * create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are

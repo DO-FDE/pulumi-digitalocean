@@ -79,6 +79,11 @@ type Droplet struct {
 	DropletAgent pulumi.BoolPtrOutput `pulumi:"dropletAgent"`
 	// The uniform resource name of the Droplet
 	DropletUrn pulumi.StringOutput `pulumi:"dropletUrn"`
+	// The UUID of the GPU network to place the Droplet
+	// on. Only accepted when the Droplet is created; the API does not return it, so
+	// the configured value is preserved rather than refreshed. Changing this forces a
+	// new resource to be created.
+	GpuNetworkUuid pulumi.StringPtrOutput `pulumi:"gpuNetworkUuid"`
 	// The partition mode for a GPU Droplet. Omit to
 	// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
 	// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -211,6 +216,11 @@ type dropletState struct {
 	DropletAgent *bool `pulumi:"dropletAgent"`
 	// The uniform resource name of the Droplet
 	DropletUrn *string `pulumi:"dropletUrn"`
+	// The UUID of the GPU network to place the Droplet
+	// on. Only accepted when the Droplet is created; the API does not return it, so
+	// the configured value is preserved rather than refreshed. Changing this forces a
+	// new resource to be created.
+	GpuNetworkUuid *string `pulumi:"gpuNetworkUuid"`
 	// The partition mode for a GPU Droplet. Omit to
 	// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
 	// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -308,6 +318,11 @@ type DropletState struct {
 	DropletAgent pulumi.BoolPtrInput
 	// The uniform resource name of the Droplet
 	DropletUrn pulumi.StringPtrInput
+	// The UUID of the GPU network to place the Droplet
+	// on. Only accepted when the Droplet is created; the API does not return it, so
+	// the configured value is preserved rather than refreshed. Changing this forces a
+	// new resource to be created.
+	GpuNetworkUuid pulumi.StringPtrInput
 	// The partition mode for a GPU Droplet. Omit to
 	// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
 	// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -404,6 +419,11 @@ type dropletArgs struct {
 	// being installed, set to `false`. To make installation errors fatal, explicitly
 	// set it to `true`.
 	DropletAgent *bool `pulumi:"dropletAgent"`
+	// The UUID of the GPU network to place the Droplet
+	// on. Only accepted when the Droplet is created; the API does not return it, so
+	// the configured value is preserved rather than refreshed. Changing this forces a
+	// new resource to be created.
+	GpuNetworkUuid *string `pulumi:"gpuNetworkUuid"`
 	// The partition mode for a GPU Droplet. Omit to
 	// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
 	// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -482,6 +502,11 @@ type DropletArgs struct {
 	// being installed, set to `false`. To make installation errors fatal, explicitly
 	// set it to `true`.
 	DropletAgent pulumi.BoolPtrInput
+	// The UUID of the GPU network to place the Droplet
+	// on. Only accepted when the Droplet is created; the API does not return it, so
+	// the configured value is preserved rather than refreshed. Changing this forces a
+	// new resource to be created.
+	GpuNetworkUuid pulumi.StringPtrInput
 	// The partition mode for a GPU Droplet. Omit to
 	// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
 	// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -666,6 +691,14 @@ func (o DropletOutput) DropletAgent() pulumi.BoolPtrOutput {
 // The uniform resource name of the Droplet
 func (o DropletOutput) DropletUrn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringOutput { return v.DropletUrn }).(pulumi.StringOutput)
+}
+
+// The UUID of the GPU network to place the Droplet
+// on. Only accepted when the Droplet is created; the API does not return it, so
+// the configured value is preserved rather than refreshed. Changing this forces a
+// new resource to be created.
+func (o DropletOutput) GpuNetworkUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Droplet) pulumi.StringPtrOutput { return v.GpuNetworkUuid }).(pulumi.StringPtrOutput)
 }
 
 // The partition mode for a GPU Droplet. Omit to

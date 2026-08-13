@@ -118,6 +118,27 @@ public final class DropletState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     * 
+     */
+    @Import(name="gpuNetworkUuid")
+    private @Nullable Output<String> gpuNetworkUuid;
+
+    /**
+     * @return The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     * 
+     */
+    public Optional<Output<String>> gpuNetworkUuid() {
+        return Optional.ofNullable(this.gpuNetworkUuid);
+    }
+
+    /**
      * The partition mode for a GPU Droplet. Omit to
      * create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
      * `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -553,6 +574,7 @@ public final class DropletState extends com.pulumi.resources.ResourceArgs {
         this.disk = $.disk;
         this.dropletAgent = $.dropletAgent;
         this.dropletUrn = $.dropletUrn;
+        this.gpuNetworkUuid = $.gpuNetworkUuid;
         this.gpuPartitionMode = $.gpuPartitionMode;
         this.gracefulShutdown = $.gracefulShutdown;
         this.image = $.image;
@@ -722,6 +744,33 @@ public final class DropletState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder dropletUrn(String dropletUrn) {
             return dropletUrn(Output.of(dropletUrn));
+        }
+
+        /**
+         * @param gpuNetworkUuid The UUID of the GPU network to place the Droplet
+         * on. Only accepted when the Droplet is created; the API does not return it, so
+         * the configured value is preserved rather than refreshed. Changing this forces a
+         * new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gpuNetworkUuid(@Nullable Output<String> gpuNetworkUuid) {
+            $.gpuNetworkUuid = gpuNetworkUuid;
+            return this;
+        }
+
+        /**
+         * @param gpuNetworkUuid The UUID of the GPU network to place the Droplet
+         * on. Only accepted when the Droplet is created; the API does not return it, so
+         * the configured value is preserved rather than refreshed. Changing this forces a
+         * new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder gpuNetworkUuid(String gpuNetworkUuid) {
+            return gpuNetworkUuid(Output.of(gpuNetworkUuid));
         }
 
         /**

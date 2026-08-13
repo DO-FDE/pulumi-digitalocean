@@ -94,6 +94,15 @@ namespace Pulumi.DigitalOcean
         public Output<string> DropletUrn { get; private set; } = null!;
 
         /// <summary>
+        /// The UUID of the GPU network to place the Droplet
+        /// on. Only accepted when the Droplet is created; the API does not return it, so
+        /// the configured value is preserved rather than refreshed. Changing this forces a
+        /// new resource to be created.
+        /// </summary>
+        [Output("gpuNetworkUuid")]
+        public Output<string?> GpuNetworkUuid { get; private set; } = null!;
+
+        /// <summary>
         /// The partition mode for a GPU Droplet. Omit to
         /// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
         /// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -337,6 +346,15 @@ namespace Pulumi.DigitalOcean
         public Input<bool>? DropletAgent { get; set; }
 
         /// <summary>
+        /// The UUID of the GPU network to place the Droplet
+        /// on. Only accepted when the Droplet is created; the API does not return it, so
+        /// the configured value is preserved rather than refreshed. Changing this forces a
+        /// new resource to be created.
+        /// </summary>
+        [Input("gpuNetworkUuid")]
+        public Input<string>? GpuNetworkUuid { get; set; }
+
+        /// <summary>
         /// The partition mode for a GPU Droplet. Omit to
         /// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
         /// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -528,6 +546,15 @@ namespace Pulumi.DigitalOcean
         /// </summary>
         [Input("dropletUrn")]
         public Input<string>? DropletUrn { get; set; }
+
+        /// <summary>
+        /// The UUID of the GPU network to place the Droplet
+        /// on. Only accepted when the Droplet is created; the API does not return it, so
+        /// the configured value is preserved rather than refreshed. Changing this forces a
+        /// new resource to be created.
+        /// </summary>
+        [Input("gpuNetworkUuid")]
+        public Input<string>? GpuNetworkUuid { get; set; }
 
         /// <summary>
         /// The partition mode for a GPU Droplet. Omit to
