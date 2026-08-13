@@ -27,6 +27,7 @@ class DropletArgs:
                  backup_policy: pulumi.Input[Optional['DropletBackupPolicyArgs']] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gpu_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  gpu_partition_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  graceful_shutdown: pulumi.Input[Optional[_builtins.bool]] = None,
                  ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -56,6 +57,10 @@ class DropletArgs:
                installation errors (i.e. OS not supported) are ignored. To prevent it from
                being installed, set to `false`. To make installation errors fatal, explicitly
                set it to `true`.
+        :param pulumi.Input[_builtins.str] gpu_network_uuid: The UUID of the GPU network to place the Droplet
+               on. Only accepted when the Droplet is created; the API does not return it, so
+               the configured value is preserved rather than refreshed. Changing this forces a
+               new resource to be created.
         :param pulumi.Input[_builtins.str] gpu_partition_mode: The partition mode for a GPU Droplet. Omit to
                create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
                `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -106,6 +111,8 @@ class DropletArgs:
             pulumi.set(__self__, "backups", backups)
         if droplet_agent is not None:
             pulumi.set(__self__, "droplet_agent", droplet_agent)
+        if gpu_network_uuid is not None:
+            pulumi.set(__self__, "gpu_network_uuid", gpu_network_uuid)
         if gpu_partition_mode is not None:
             pulumi.set(__self__, "gpu_partition_mode", gpu_partition_mode)
         if graceful_shutdown is not None:
@@ -205,6 +212,21 @@ class DropletArgs:
     @droplet_agent.setter
     def droplet_agent(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "droplet_agent", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuNetworkUuid")
+    def gpu_network_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The UUID of the GPU network to place the Droplet
+        on. Only accepted when the Droplet is created; the API does not return it, so
+        the configured value is preserved rather than refreshed. Changing this forces a
+        new resource to be created.
+        """
+        return pulumi.get(self, "gpu_network_uuid")
+
+    @gpu_network_uuid.setter
+    def gpu_network_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gpu_network_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuPartitionMode")
@@ -423,6 +445,7 @@ class _DropletState:
                  disk: pulumi.Input[Optional[_builtins.int]] = None,
                  droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None,
                  droplet_urn: pulumi.Input[Optional[_builtins.str]] = None,
+                 gpu_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  gpu_partition_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  graceful_shutdown: pulumi.Input[Optional[_builtins.bool]] = None,
                  image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -462,6 +485,10 @@ class _DropletState:
                being installed, set to `false`. To make installation errors fatal, explicitly
                set it to `true`.
         :param pulumi.Input[_builtins.str] droplet_urn: The uniform resource name of the Droplet
+        :param pulumi.Input[_builtins.str] gpu_network_uuid: The UUID of the GPU network to place the Droplet
+               on. Only accepted when the Droplet is created; the API does not return it, so
+               the configured value is preserved rather than refreshed. Changing this forces a
+               new resource to be created.
         :param pulumi.Input[_builtins.str] gpu_partition_mode: The partition mode for a GPU Droplet. Omit to
                create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
                `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -525,6 +552,8 @@ class _DropletState:
             pulumi.set(__self__, "droplet_agent", droplet_agent)
         if droplet_urn is not None:
             pulumi.set(__self__, "droplet_urn", droplet_urn)
+        if gpu_network_uuid is not None:
+            pulumi.set(__self__, "gpu_network_uuid", gpu_network_uuid)
         if gpu_partition_mode is not None:
             pulumi.set(__self__, "gpu_partition_mode", gpu_partition_mode)
         if graceful_shutdown is not None:
@@ -653,6 +682,21 @@ class _DropletState:
     @droplet_urn.setter
     def droplet_urn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "droplet_urn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuNetworkUuid")
+    def gpu_network_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The UUID of the GPU network to place the Droplet
+        on. Only accepted when the Droplet is created; the API does not return it, so
+        the configured value is preserved rather than refreshed. Changing this forces a
+        new resource to be created.
+        """
+        return pulumi.get(self, "gpu_network_uuid")
+
+    @gpu_network_uuid.setter
+    def gpu_network_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gpu_network_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuPartitionMode")
@@ -988,6 +1032,7 @@ class Droplet(pulumi.CustomResource):
                  backup_policy: pulumi.Input[Optional[Union['DropletBackupPolicyArgs', 'DropletBackupPolicyArgsDict']]] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gpu_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  gpu_partition_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  graceful_shutdown: pulumi.Input[Optional[_builtins.bool]] = None,
                  image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1051,6 +1096,10 @@ class Droplet(pulumi.CustomResource):
                installation errors (i.e. OS not supported) are ignored. To prevent it from
                being installed, set to `false`. To make installation errors fatal, explicitly
                set it to `true`.
+        :param pulumi.Input[_builtins.str] gpu_network_uuid: The UUID of the GPU network to place the Droplet
+               on. Only accepted when the Droplet is created; the API does not return it, so
+               the configured value is preserved rather than refreshed. Changing this forces a
+               new resource to be created.
         :param pulumi.Input[_builtins.str] gpu_partition_mode: The partition mode for a GPU Droplet. Omit to
                create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
                `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -1153,6 +1202,7 @@ class Droplet(pulumi.CustomResource):
                  backup_policy: pulumi.Input[Optional[Union['DropletBackupPolicyArgs', 'DropletBackupPolicyArgsDict']]] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gpu_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  gpu_partition_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  graceful_shutdown: pulumi.Input[Optional[_builtins.bool]] = None,
                  image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1182,6 +1232,7 @@ class Droplet(pulumi.CustomResource):
             __props__.__dict__["backup_policy"] = backup_policy
             __props__.__dict__["backups"] = backups
             __props__.__dict__["droplet_agent"] = droplet_agent
+            __props__.__dict__["gpu_network_uuid"] = gpu_network_uuid
             __props__.__dict__["gpu_partition_mode"] = gpu_partition_mode
             __props__.__dict__["graceful_shutdown"] = graceful_shutdown
             if image is None and not opts.urn:
@@ -1230,6 +1281,7 @@ class Droplet(pulumi.CustomResource):
             disk: pulumi.Input[Optional[_builtins.int]] = None,
             droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None,
             droplet_urn: pulumi.Input[Optional[_builtins.str]] = None,
+            gpu_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
             gpu_partition_mode: pulumi.Input[Optional[_builtins.str]] = None,
             graceful_shutdown: pulumi.Input[Optional[_builtins.bool]] = None,
             image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1273,6 +1325,10 @@ class Droplet(pulumi.CustomResource):
                being installed, set to `false`. To make installation errors fatal, explicitly
                set it to `true`.
         :param pulumi.Input[_builtins.str] droplet_urn: The uniform resource name of the Droplet
+        :param pulumi.Input[_builtins.str] gpu_network_uuid: The UUID of the GPU network to place the Droplet
+               on. Only accepted when the Droplet is created; the API does not return it, so
+               the configured value is preserved rather than refreshed. Changing this forces a
+               new resource to be created.
         :param pulumi.Input[_builtins.str] gpu_partition_mode: The partition mode for a GPU Droplet. Omit to
                create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
                `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -1334,6 +1390,7 @@ class Droplet(pulumi.CustomResource):
         __props__.__dict__["disk"] = disk
         __props__.__dict__["droplet_agent"] = droplet_agent
         __props__.__dict__["droplet_urn"] = droplet_urn
+        __props__.__dict__["gpu_network_uuid"] = gpu_network_uuid
         __props__.__dict__["gpu_partition_mode"] = gpu_partition_mode
         __props__.__dict__["graceful_shutdown"] = graceful_shutdown
         __props__.__dict__["image"] = image
@@ -1411,6 +1468,17 @@ class Droplet(pulumi.CustomResource):
         The uniform resource name of the Droplet
         """
         return pulumi.get(self, "droplet_urn")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuNetworkUuid")
+    def gpu_network_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The UUID of the GPU network to place the Droplet
+        on. Only accepted when the Droplet is created; the API does not return it, so
+        the configured value is preserved rather than refreshed. Changing this forces a
+        new resource to be created.
+        """
+        return pulumi.get(self, "gpu_network_uuid")
 
     @_builtins.property
     @pulumi.getter(name="gpuPartitionMode")

@@ -168,6 +168,26 @@ public class Droplet extends com.pulumi.resources.CustomResource {
         return this.dropletUrn;
     }
     /**
+     * The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     * 
+     */
+    @Export(name="gpuNetworkUuid", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> gpuNetworkUuid;
+
+    /**
+     * @return The UUID of the GPU network to place the Droplet
+     * on. Only accepted when the Droplet is created; the API does not return it, so
+     * the configured value is preserved rather than refreshed. Changing this forces a
+     * new resource to be created.
+     * 
+     */
+    public Output<Optional<String>> gpuNetworkUuid() {
+        return Codegen.optional(this.gpuNetworkUuid);
+    }
+    /**
      * The partition mode for a GPU Droplet. Omit to
      * create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
      * `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
