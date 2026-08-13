@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Joe Keegan <jkeegan@digitalocean.com>
+Date: Thu, 13 Aug 2026 13:01:20 -0400
+Subject: [PATCH] Add gpu_network_uuid to digitalocean_droplet
+
+DigitalOcean accepts a non-public gpu_network_uuid field on droplet create
+that places the droplet on a specific GPU fabric. Add it as a create-only,
+ForceNew string on digitalocean_droplet and plumb it through to the vendored
+godo DropletCreateRequest.
+
+The API does not return the field on GET, so there is no read-back; SDKv2
+retains the configured value in state. This mirrors gpu_partition_mode.
+
+diff --git a/digitalocean/droplet/resource_droplet.go b/digitalocean/droplet/resource_droplet.go
+index db0a65e3..ed8b1800 100644
+--- a/digitalocean/droplet/resource_droplet.go
++++ b/digitalocean/droplet/resource_droplet.go
+@@ -281,6 +281,14 @@ func ResourceDigitalOceanDroplet() *schema.Resource {
+ 				ValidateFunc: validation.NoZeroValues,
+ 			},
+ 
++			"gpu_network_uuid": {
++				Type:     schema.TypeString,
++				Optional: true,
++				ForceNew: true,
++				Description: "The UUID of the GPU network to place the Droplet on. Only " +
++					"accepted on create; the API does not return it.",
++			},
++
+ 			"gpu_partition_mode": {
+ 				Type:     schema.TypeString,
+ 				Optional: true,
+@@ -400,6 +408,10 @@ func expandDropletCreateRequest(d *schema.ResourceData) (*godo.DropletCreateRequ
+ 		opts.GPUPartitionMode = attr.(string)
+ 	}
+ 
++	if attr, ok := d.GetOk("gpu_network_uuid"); ok {
++		opts.GPUNetworkUUID = attr.(string)
++	}
++
+ 	// Get configured ssh_keys
+ 	if v, ok := d.GetOk("ssh_keys"); ok {
+ 		expandedSshKeys, err := expandSshKeys(v.(*schema.Set).List())
+diff --git a/docs/resources/droplet.md b/docs/resources/droplet.md
+index d3aef7a7..be3ebc1c 100644
+--- a/docs/resources/droplet.md
++++ b/docs/resources/droplet.md
+@@ -49,6 +49,10 @@ The following arguments are supported:
+    an existing Droplet, [additional OS-level configuration](https://docs.digitalocean.com/products/networking/ipv6/how-to/enable/#on-existing-droplets)
+    is required.
+ * `vpc_uuid` - (Optional) The ID of the VPC where the Droplet will be located.
++* `gpu_network_uuid` - (Optional) The UUID of the GPU network to place the Droplet
++   on. Only accepted when the Droplet is created; the API does not return it, so
++   the configured value is preserved rather than refreshed. Changing this forces a
++   new resource to be created.
+ * `private_networking` - (Optional) **Deprecated** Boolean controlling if private networking
+   is enabled. This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
+ * `ssh_keys` - (Optional) A list of SSH key IDs or fingerprints to enable in
+diff --git a/vendor/github.com/digitalocean/godo/droplets.go b/vendor/github.com/digitalocean/godo/droplets.go
+index 3886fd95..edc23f02 100644
+--- a/vendor/github.com/digitalocean/godo/droplets.go
++++ b/vendor/github.com/digitalocean/godo/droplets.go
+@@ -254,6 +254,9 @@ type DropletCreateRequest struct {
+ 	// leave empty for PARTITION_MODE_UNSET (full GPU). Use one of the
+ 	// GPUPartitionMode* constants for supported values.
+ 	GPUPartitionMode string `json:"gpu_partition_mode,omitempty"`
++	// GPUNetworkUUID places the Droplet on a specific GPU network fabric. It is
++	// only accepted on create and is not returned by the API.
++	GPUNetworkUUID string `json:"gpu_network_uuid,omitempty"`
+ }
+ 
+ // DropletMultiCreateRequest is a request to create multiple Droplets.
